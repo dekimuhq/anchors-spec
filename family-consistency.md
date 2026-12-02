@@ -316,7 +316,7 @@ Promoted from per-family `<family>.continuity.v1` (ALR / ARR / ANR) to the canon
 
 **Wire-format notes:**
 
-- The closed `FamilySlug` union (`apr | acr | arr | alr | atr | apur | aer | aar | adr | anr | asr | abr | air | atokr`) is exported from `@dekimuhq/anchors-envelope/continuity` and matches the 14 continuity-participating families (the 7 later members — AActR/AQR/AGR/AGrR/AgTR/APIIR/ACBR — opt out via `continuity: false` in their family manifest).
+- The closed `FamilySlug` union (`apr | acr | arr | alr | atr | apur | aer | aar | adr | anr | asr | abr | air | atokr`) is exported from `@dekimuhq/anchors-envelope/continuity` and matches the 14 continuity-participating families (the 8 later members — AActR/AQR/AGR/AGrR/AgTR/APIIR/ACBR/AScR — opt out via `continuity: false` in their family manifest).
 - Hard-cut migration applied 2026-05-19 (pre-launch): no legacy `<family>.continuity.v1` parser shipped. The verifier rejects any non-`ar.continuity.v1` `kind` with `kind.invalid`.
 
 ### §8.2 — `ar.trusted_issuers.v1` (family-wide signed allowlist manifest)
@@ -468,7 +468,7 @@ qts_attestation_hash: string | null
 | APuR | 3 standalone variant interfaces |
 | ATR | 4 standalone variant interfaces (`transfer` had it already) |
 
-The 7 post-14 families do NOT carry `qts_attestation_hash` — excluded by design, not a table-update gap (verified in source 2026-09-02; mirrors §4's per-family exclusion pattern):
+The 8 post-14 families do NOT carry `qts_attestation_hash` — excluded by design, not a table-update gap (verified in source 2026-09-02; mirrors §4's per-family exclusion pattern):
 
 AActR does NOT carry `qts_attestation_hash` — an autonomous action receipt has no eIDAS qualified-timestamp upgrade surface in v1.
 
@@ -483,6 +483,8 @@ AgTR does NOT carry `qts_attestation_hash` (both `ar.trace.v1` and `ar.trace.v2`
 APIIR does NOT carry `qts_attestation_hash` — a redaction receipt has no qualified-timestamp requirement.
 
 ACBR does NOT carry `qts_attestation_hash` — a compliance bundle references constituent receipts; any QTS anchoring lives on the constituents, never on the bundle.
+
+AScR does NOT carry `qts_attestation_hash` — a screen is a point-in-time provenance fact with an OPTIONAL trusted timestamp; there is no qualified-timestamp upgrade surface in v1.
 
 ---
 
