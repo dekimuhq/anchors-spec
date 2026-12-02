@@ -17,4 +17,4 @@ Records delegation of authority and scope. Six event types: `delegation.granted`
 ## Status
 
 Spec: profile `gdpr.dsr.authorised-agent` is specified (see above); the rest of the family, including the six event types and the other profiles, is a placeholder — full spec pending.
-Reference implementation: shipped (v0.1.x on GitHub Packages).
+Reference implementation: shipped (`@dekimuhq/adr` + `@dekimuhq/adr-profiles` in [dekimuhq/anchors](https://github.com/dekimuhq/anchors), published to npm and GitHub Packages).
