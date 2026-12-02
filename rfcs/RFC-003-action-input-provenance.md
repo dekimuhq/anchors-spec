@@ -61,7 +61,7 @@ AScR (`screening/v1.md` §1.1) set the precedent: a new family "so that its hone
 
 The AFR names its action with the body field `action_id`: the `ar.action.v1` receipt's envelope `id`. This is a **cross-family composition reference** in the sense of `CROSS-REFERENCES.md` §2 (a body-level field carrying another receipt's `id`, resolved by the verifier, not a signature-mandated chain), and it resolves through the existing resolve-by-id verifier hook. Envelope `prev` stays `null`, so none of the generic chain rules (`CROSS-REFERENCES.md` §1 successor semantics, `chain.prev_unresolved`, §3 Status List flips, §4 step 4 chain walk) apply, and no exemption from them is needed. An AFR never supersedes, withdraws or flips anything about the action.
 
-The envelope `id` is used, not the action's claimId leaf hash or its `anchor.tree_head_root`. (`tree_head_root` is the daily tree root, not the leaf hash; `action/v1.md` §2.2 conflates the two, which the editorial drift fix below corrects.) `approval_ref` keeps the AActR `oversight_ref` convention (hash of the referenced receipt) so that one ACR reference means the same thing in AActR and AFR.
+The envelope `id` is used, not the action's claimId leaf hash or its `anchor.tree_head_root`. (`tree_head_root` is the daily tree root, not the leaf hash; `action/v1.md` §2.2 conflates the two, which #34 corrects.) `approval_ref` keeps the AActR `oversight_ref` convention (hash of the referenced receipt) so that one ACR reference means the same thing in AActR and AFR.
 
 ### Body — `AFRBody` (profile `flow.input`)
 
@@ -199,7 +199,7 @@ Pair vectors need a new format, proposed here and added to `conformance/README.m
 
 No existing claim type changes. `ar.action.v1` receipts and verifiers are untouched: AFR points at the action, the action never points at AFR. Verifiers that do not know `ar.flow.v1` reject it as an unknown claim type, which is the existing behaviour for any new family. No change to the envelope wire format; the envelope package needs registration entries (below).
 
-**Prerequisite, separate editorial PR (not part of this RFC).** `action/v1.md` has drifted from the code: two undocumented body members (`aiact_art12`, `non_revocation_proof`), a second profile (`aiact.art12`) while §5 says "One profile", §3 calls `field_root` a "selective-disclosure root" where the code computes a whole-body leaf hash, and §2.2 equates `tree_head_root` with the claimId leaf hash (the same sentence appears in other family specs). Under Option 2 AFR no longer depends on these sections technically, but it cites `action/v1.md` §2.2 and AActR's profile list, and pair renderers read AActR receipts, so the drift fix should land first as its own editorial PR.
+**Prerequisites, separate editorial PRs (not part of this RFC).** The `action/v1.md` drift (undocumented `aiact_art12` and `non_revocation_proof` members, the `aiact.art12` profile, the `field_root` description) was fixed in #33. Two remain: #34 distinguishes the claimId leaf hash from the anchor's `tree_head_root` in the leaf-identity sentence of seven family specs (§Linking to the action relies on that distinction), and #35 adds the shipped AScR (chip 22) to the family tables and registry, so that chip 23 is the next free position.
 
 **Changes required on acceptance (none made by this RFC):**
 - `registry.md`: new row `ar.flow.v1`.
@@ -219,12 +219,12 @@ No existing claim type changes. `ar.action.v1` receipts and verifiers are untouc
 
 ## Implementation Notes
 
-Rollout if accepted: (1) `action/v1.md` editorial drift fix and the AScR chip/registry drift fix (separate PRs); (2) `flow/v1.md` + vectors (single-receipt and the new pair format) + registry, family-consistency and CROSS-REFERENCES rows; (3) `@dekimuhq/flow` + `flow-profiles` with `verifyFlowBody`, a pair composer, and `mintFlowV1` (which takes the action receipt and derives `action_id` and `iss` from it, so the reference kit cannot produce a mismatched pair); envelope registration entries. Issuer-side work (a harness that exports the labels a call consumed, including those in declassification records, and a policy normalizer) and verifier UI rendering follow and are not specified here.
+Rollout if accepted: (1) prerequisite editorial PRs #34 and #35; (2) `flow/v1.md` + vectors (single-receipt and the new pair format) + registry, family-consistency and CROSS-REFERENCES rows; (3) `@dekimuhq/flow` + `flow-profiles` with `verifyFlowBody`, a pair composer, and `mintFlowV1` (which takes the action receipt and derives `action_id` and `iss` from it, so the reference kit cannot produce a mismatched pair); envelope registration entries. Issuer-side work (a harness that exports the labels a call consumed, including those in declassification records, and a policy normalizer) and verifier UI rendering follow and are not specified here.
 
 ## Steward rulings on revision 2 (2026-12-02)
 
 1. **Link:** body reference `action_id` (the action's envelope id) with `prev: null`, as recommended, instead of a `prev` leaf-hash link. It uses the existing resolve-by-id hook and the `CROSS-REFERENCES.md` §2 composition pattern, and needs no exemption from chain semantics.
-2. **Chip 23**, after the AScR chip 22 drift is fixed.
+2. **Chip 23**, after #35 records AScR at chip 22.
 
 ## Review log
 
