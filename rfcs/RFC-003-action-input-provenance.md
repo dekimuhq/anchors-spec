@@ -1,7 +1,7 @@
 # RFC-003: Input provenance for `ar.action.v1` (`input_provenance`)
 
 **Authors:** Dekimu
-**Status:** Draft (PROPOSAL — no wire edit; nothing in `action/v1.md`, the reference implementation or the registry changes until Stewards accept). Revised 2026-11-27 after an adversarial review (see §Review log).
+**Status:** Draft (PROPOSAL — no wire edit; nothing in `action/v1.md`, the reference implementation or the registry changes until Stewards accept). Revised 2026-11-27 after an adversarial review (see §Review log). **Steward decision 2026-12-02: Option 2 (sibling receipt).** `ar.action.v1` is not amended; the next revision moves the wire format below into a sibling receipt chained to the action with `prev`.
 **Created:** 2026-11-27
 **Target version:** n/a (profile/family) — additive optional field on `ar.action.v1`, or a sibling receipt (see §Options)
 
@@ -106,7 +106,9 @@ Single-receipt verification gains the rules above. A stateless verifier cannot c
 3. **`ar.trace.v2` span attributes.** Rejected for the summary: trace is per-run provenance and DISTINCT from AActR by design; good home for per-span detail only.
 4. **Extend `caveats_consumed`.** Rejected: caveats bound authority and are rejected without `credential_id`; data provenance is not authority and applies to mandate-less automation.
 
-Draft position: Option 1, because the convenience of one receipt matters for the verifier UI and §4.6 sets the precedent. **This is a Steward call**; Option 2 is the better fit if the Stewards want the AScR no-amendment precedent to hold.
+Draft position (2026-11-27): Option 1.
+
+**Steward decision (2026-12-02): Option 2.** Reasons: (a) the main risk of this data is false assurance, and a receipt of its own states its honesty boundary in its own text, as AScR did, instead of a new section inside a frozen spec; (b) no frozen public spec is amended, so verifiers not yet checked against unknown body members (the `aiact.art12` profile validator, third-party verifiers) are not exposed; (c) the cost, two receipts per action, is carried by verifier UIs, which render a chained pair together. The next revision of this RFC: picks between an AGR `guard.flow` profile and a new family (the AScR precedent favours a new family if the AGR text would otherwise change); moves the `InputProvenance` object and rules R1–R6 into that receipt's body, with `prev` pointing at the action receipt's leaf; drops the `action/v1.md` §4.9 and `verifyActionBody` changes; and keeps the editorial drift fix as a separate prerequisite.
 
 ## Backward Compatibility
 
