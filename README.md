@@ -1,6 +1,6 @@
 # Anchored Receipts — Specification
 
-Specification documents for the **Anchored Receipts** protocol family — **21 families, 29 `claim_type` discriminators**: **14 locked core** signed, Merkle-anchored receipt formats for provenance, consent, retention, lineage, and compliance events, plus six **agent-era** receipt types (action, quality, guard, grounding, trace, redaction) and the **compliance-bundle** family (`ar.compliance.v1`). The authoritative count is the [registry](registry.md).
+Specification documents for the **Anchored Receipts** protocol family — **22 families, 30 `claim_type` discriminators**: **14 locked core** signed, Merkle-anchored receipt formats for provenance, consent, retention, lineage, and compliance events, plus six **agent-era** receipt types (action, quality, guard, grounding, trace, redaction) the **compliance-bundle** family (`ar.compliance.v1`), and the **list-screening** family (`ar.screening.v1`). The authoritative count is the [registry](registry.md).
 
 **Spec licence:** CC0 1.0 Universal (public domain). Use it, fork it, embed it.
 **Reference implementations:** Apache 2.0, under [`dekimuhq`](https://github.com/dekimuhq) on GitHub.
@@ -46,6 +46,7 @@ Workspace-level evidence assembly. Same `ar.<noun>.v<N>` wire form and envelope;
 | Acronym | Wire type | Name | Spec status |
 |---------|-----------|------|-------------|
 | ACBR | `ar.compliance.v1` | Anchored Compliance Bundle Receipts | [Full spec](compliance/v1.md) |
+| AScR | `ar.screening.v1` | Anchored Screening Receipts | [Spec](screening/v1.md) |
 
 ### Companion receipt specs (not `ar.*` families)
 
