@@ -1,7 +1,7 @@
 # RFC-003: Input provenance for agent actions (`ar.flow.v1`, sibling receipt)
 
 **Authors:** Dekimu
-**Status:** Draft, revision 2 (PROPOSAL; no wire edit. Nothing in `action/v1.md`, `guard/v1.md`, `registry.md`, `family-consistency.md`, `CROSS-REFERENCES.md`, the reference implementation or the conformance vectors changes until Stewards accept). Revision 1 (2026-11-27) proposed an optional field on `ar.action.v1`. **Steward decision 2026-12-02: Option 2 (sibling receipt).** Revision 2 (2026-12-02) moves the wire format into a new family chained to the action receipt with `prev`, and drops every amendment to `ar.action.v1`.
+**Status:** Draft, revision 2.1 (PROPOSAL; no wire edit. Nothing in `action/v1.md`, `guard/v1.md`, `registry.md`, `family-consistency.md`, `CROSS-REFERENCES.md`, the reference implementation or the conformance vectors changes until Stewards accept). Revision 1 (2026-11-27) proposed an optional field on `ar.action.v1`. **Steward decision 2026-12-02: Option 2 (sibling receipt).** Revision 2 (2026-12-02) moves the wire format into a new family that references the action receipt, and drops every amendment to `ar.action.v1`. **Steward rulings 2026-12-02 on revision 2:** the link is a body reference `action_id` with envelope `prev` null (replacing the `prev` link named in the Option 2 decision), and the chip is 23.
 **Created:** 2026-11-27
 **Target version:** new family `ar.flow.v1` (working name; acronym AFR), one profile `flow.input`
 
@@ -31,7 +31,7 @@ AFR is a **new family**, not a `guard.flow` profile of AGR (`ar.guard.v1`). AGR'
 3. AGR's honest claim (§1) is "provenance of screening". A flow record is not a screening verdict; its claim is "which labelled inputs fed an action". It needs its own honesty boundary (no clean state), stated in its own text.
 4. AGR's `content_commit` is an **unsalted** hash; `screening/v1.md` §1.1 rejected AGR for AScR partly for that reason. AFR commits to source identifiers that can be personal data (inbox message ids, URLs) and needs salted commits.
 
-AScR (`screening/v1.md` §1.1) set the precedent: a new family "so that its honesty boundary is stated in its own text and no frozen public spec is amended". AFR follows it. AGR is unchanged; its §2.1 already allows `prev` from a guard verdict to an action receipt, which is the same pattern AFR uses (with `prev` REQUIRED instead of OPTIONAL).
+AScR (`screening/v1.md` §1.1) set the precedent: a new family "so that its honesty boundary is stated in its own text and no frozen public spec is amended". AFR follows it. AGR is unchanged. (AGR §2.1 lets a guard verdict point at an action receipt through an optional `prev`; AFR uses a body reference instead, see §Linking to the action.)
 
 ### Demarcation
 
@@ -49,7 +49,7 @@ AScR (`screening/v1.md` §1.1) set the precedent: a new family "so that its hone
 | `claim_type` | MUST be `"ar.flow.v1"`. |
 | `subject` | MUST be `null`. Sources are bound by a salted commit in the body. |
 | `kind` | MUST be `decision`. |
-| `prev` | **REQUIRED, non-null.** MUST be the RFC 6962 **leaf hash** of the action receipt's claimId: `"sha256:" + lowercase-hex(SHA-256(0x00 ‖ UTF-8("ar.action.v1:" + action.id)))`. This is the leaf hash only, **not** the action's `anchor.tree_head_root`, which is the root of the daily tree and equals the leaf hash only when the tree holds one leaf. (`action/v1.md` §2.2 writes `tree_head_root = "sha256:" + RFC6962-leafHash(claimId)`; that sentence conflates the two and belongs in the editorial drift fix below.) A leaf hash is used, rather than a hash of the action's bytes, so the link does not depend on reproducing the action's canonical form, and so anyone holding the action's id can compute it. See §Pointer conventions. |
+| `prev` | MUST be `null` in v1 (`flow.prev.not_null`). The link to the action is the body field `action_id` (§Linking to the action), not a chain. |
 | `iss` | MUST equal the action receipt's `iss`. A stateless verifier cannot check this; a composing verifier MUST (§Verification). |
 | `tsa` | OPTIONAL (FAMILY-CONSISTENCY §2). |
 | `credentialStatus` | Absent. Status-List non-consumer: a record of what fed a past action is a non-revocable historical event. |
@@ -57,17 +57,20 @@ AScR (`screening/v1.md` §1.1) set the precedent: a new family "so that its hone
 
 `claimId = "ar.flow.v1:" + envelope.id`, the single leaf preimage, as in every family.
 
-### Pointer conventions
+### Linking to the action
 
-The family uses three pointer conventions today: an envelope id (`envelope/README.md` "Previous receipt ID"; the AIR composer's id resolver), a hash of the canonical receipt (ACR `hashReceipt`; AActR `aiact_art12.oversight_ref`), and none for the leaf hash. AFR's `prev` adds the leaf-hash convention, as the Steward decision specified, because an anchor log is keyed by leaf: a composing verifier resolves `prev` by leaf lookup in the action's anchor log, or by computing the leaf hash of each candidate action it already holds. The shared resolve-by-id hook cannot resolve it directly. `approval_ref` keeps the `oversight_ref` convention (receipt hash) so that one ACR reference means the same thing in AActR and AFR. Open question 1 asks the Stewards whether to keep this split.
+The AFR names its action with the body field `action_id`: the `ar.action.v1` receipt's envelope `id`. This is a **cross-family composition reference** in the sense of `CROSS-REFERENCES.md` §2 (a body-level field carrying another receipt's `id`, resolved by the verifier, not a signature-mandated chain), and it resolves through the existing resolve-by-id verifier hook. Envelope `prev` stays `null`, so none of the generic chain rules (`CROSS-REFERENCES.md` §1 successor semantics, `chain.prev_unresolved`, §3 Status List flips, §4 step 4 chain walk) apply, and no exemption from them is needed. An AFR never supersedes, withdraws or flips anything about the action.
 
-**Exemption from generic chain semantics.** An AFR `prev` is an **annotation link, not a successor link**. The generic `prev` rules in `CROSS-REFERENCES.md` (§1 "linear chain" successor semantics, `chain.prev_unresolved` as an error, §3 Status List flips on a detected successor, §4 step 4 chain walk with subject continuity) MUST NOT be applied to `ar.flow.v1`. An AFR never supersedes, withdraws or flips anything about the action; its `prev` is checked only by the pair checks in §Verification. On acceptance, `CROSS-REFERENCES.md` gets an AFR row stating this exemption.
+The envelope `id` is used, not the action's claimId leaf hash or its `anchor.tree_head_root`. (`tree_head_root` is the daily tree root, not the leaf hash; `action/v1.md` §2.2 conflates the two, which the editorial drift fix below corrects.) `approval_ref` keeps the AActR `oversight_ref` convention (hash of the referenced receipt) so that one ACR reference means the same thing in AActR and AFR.
 
 ### Body — `AFRBody` (profile `flow.input`)
 
 ```typescript
 type AFRBody = {
   profile: "flow.input";
+
+  /** Envelope `id` (ULID) of the `ar.action.v1` receipt the inputs fed. */
+  action_id: string;
 
   /** Sorted, de-duplicated source classes of the labelled untrusted data that fed the action,
    *  taken from (a) labels on the dispatched arguments and (b) the `classes` of the
@@ -125,7 +128,7 @@ Keys are absent, never `null`, when they do not apply.
 
 **Salts.** `sources_commit` and every `record_commit` MUST use a fresh ≥128-bit salt per commit per receipt. A reused salt would let `sources_commit` link receipts by sender. The issuer keeps the salts and plaintext in an owner-revealable reveal map; the reveal is personal data and is covered by the issuer's erasure path (as in `screening/v1.md` §4). Erasing it leaves the signed receipt valid and non-attributable.
 
-**Issuer obligations (asserted, not enforceable by a verifier).** An issuer MUST mint at most one AFR per action receipt, MUST mint it only after the action receipt exists, and only when F1 holds; it MUST NOT mint an AFR with empty classes to signal "clean". A verifier sees a breach of the first two only partially and only within its own corpus (`flow.action.multiple`, `flow.action.before_action`); the reference issuer kit enforces them for its own callers by deriving `prev` and `iss` from the action receipt it is given.
+**Issuer obligations (asserted, not enforceable by a verifier).** An issuer MUST mint at most one AFR per action receipt, MUST mint it only after the action receipt exists, and only when F1 holds; it MUST NOT mint an AFR with empty classes to signal "clean". A verifier sees a breach of the first two only partially and only within its own corpus (`flow.action.multiple`, `flow.action.before_action`); the reference issuer kit enforces them for its own callers by deriving `action_id` and `iss` from the action receipt it is given.
 
 ### Rules
 
@@ -138,7 +141,8 @@ Body rules live in the base verifier (`verifyFlowBody`) and are repeated by the 
 | F3 | `sources_commit`, every `record_commit` and any `approval_ref` match `sha256:<64hex>` | `flow.commit.malformed`, `flow.approval_ref.invalid` |
 | F4 | each `path` matches the path grammar and is ≤128 chars | `flow.path.invalid` |
 | F5 | body is a plain object; `profile === "flow.input"`; no keys other than those in `AFRBody` (including `field_root`) at the top level or in `declassifications` entries, so plaintext data cannot ride along; `declassifications` is an array | `body.not_object`, `flow.profile.unknown`, `flow.body.unknown_field`, `flow.declassifications.not_array` |
-| F6 | envelope: `prev` is a non-null `sha256:<64hex>`; `subject` null; `kind = decision`; `credentialStatus` absent; policy block all-null or all-set, with `policy_uri` an `https:` URI, `policy_hash` `sha256:<64hex>` and `policy_version = "1"` | `flow.prev.missing`, `flow.prev.malformed`, `subject_must_be_null` (envelope), `flow.kind.not_decision`, `flow.status.present`, `flow.policy.invalid` |
+| F6 | envelope: `prev` is `null`; `subject` null; `kind = decision`; `credentialStatus` absent; policy block all-null or all-set, with `policy_uri` an `https:` URI, `policy_hash` `sha256:<64hex>` and `policy_version = "1"` | `flow.prev.not_null`, `subject_must_be_null` (envelope), `flow.kind.not_decision`, `flow.status.present`, `flow.policy.invalid` |
+| F7 | `action_id` is a valid ULID | `flow.action_id.malformed` |
 
 ### Policy identification
 
@@ -146,13 +150,14 @@ Reproducibility requires a normal form. The normalized policy is a JSON object `
 
 ### Verification
 
-**Single receipt.** Signature, canonicalisation, inclusion, F1–F6. `valid: true` is "well-formed and internally consistent", never "authorised", "safe" or "injection-free". A stateless verifier cannot confirm that the policy at `policy_uri` was the one enforced, that labelling covered every input channel, that `approval_ref` exists, or that `prev` names a real action.
+**Single receipt.** Signature, canonicalisation, inclusion, F1–F7. `valid: true` is "well-formed and internally consistent", never "authorised", "safe" or "injection-free". A stateless verifier cannot confirm that the policy at `policy_uri` was the one enforced, that labelling covered every input channel, that `approval_ref` exists, or that `action_id` names a real action.
 
 **Pair composition** (a verifier holding or resolving both receipts):
 
 | Check | Result on failure |
 |---|---|
-| `prev` resolves (by leaf, §Pointer conventions) to an `ar.action.v1` receipt in the verifier's corpus | warning `flow.action.unresolved`; the AFR stays valid on its own |
+| `action_id` resolves (by id) to a receipt in the verifier's corpus | warning `flow.action.unresolved`; the AFR stays valid on its own |
+| the resolved receipt has `claim_type` `ar.action.v1` | error `flow.action.wrong_type` |
 | AFR `iss` equals the action's `iss` | error `flow.action.issuer_mismatch` |
 | AFR issuance time ≥ action issuance time, comparing parsed `iat` instants, or `iat_ms` when both receipts carry it. Both values are issuer-asserted, so this checks self-consistency only; when both are anchored, a verifier MAY also compare `anchor.log_time` as advisory evidence of order | error `flow.action.before_action` |
 | at most one valid same-issuer AFR points at one action | warning `flow.action.multiple` |
@@ -164,9 +169,9 @@ Reproducibility requires a normal form. The normalized policy is a JSON object `
 | no AFR found, or the verifier could not search | "Input provenance not recorded." |
 | exactly one AFR, same issuer, no pair error | "The issuer recorded labelled untrusted input: <classes>. <n> declassification(s)." with a link to each `approval_ref`. Classes outside the renderer vocabulary display as "other". |
 | `flow.action.multiple` (all same-issuer, no other error) | the recorded text for each AFR, plus the notice "The issuer recorded more than one input-provenance receipt for this action." |
-| any pair error (`issuer_mismatch`, `before_action`) or the AFR fails single-receipt verification | "Input provenance not recorded." plus a separate notice naming the error. The AFR's content is never shown as the action's provenance. |
+| any pair error (`wrong_type`, `issuer_mismatch`, `before_action`) or the AFR fails single-receipt verification | "Input provenance not recorded." plus a separate notice naming the error. The AFR's content is never shown as the action's provenance. |
 
-"Not recorded" MUST NOT be rendered as a clean, passed or green indicator, and MUST NOT say "no untrusted input". An AFR viewed on its own whose `prev` is unresolved is rendered as "Input provenance for an action receipt not available to this verifier."
+"Not recorded" MUST NOT be rendered as a clean, passed or green indicator, and MUST NOT say "no untrusted input". An AFR viewed on its own whose `action_id` is unresolved is rendered as "Input provenance for an action receipt not available to this verifier."
 
 Every surface MUST present: *"This records which labelled untrusted inputs the issuer's harness tracked into this action, and which were declassified. Unlabelled influence is not recorded. It is not a statement that the action was safe."*
 
@@ -177,14 +182,14 @@ Single-receipt vectors use the existing format in `conformance/README.md` (one `
 Pair vectors need a new format, proposed here and added to `conformance/README.md` on acceptance: `conformance/pairs/flow-*.json` with `{ "description", "receipts": [<action>, <afr>, ...], "issuer_public_keys": {<iss>: <key>}, "expected": { "errors": [...], "warnings": [...], "rendering": "<outcome row from §Verification>" } }`.
 
 - **valid:** one class, no declassifications; several classes; declassification with and without `approval_ref`; with and without the policy block.
-- **invalid (single receipt):** one per error code in F1–F6, plus an empty `untrusted_classes`, unsorted and duplicated classes, a `null` member value, an unknown top-level key, an unknown key inside a declassification entry, a path containing `@`, `prev: null`, `prev` with uppercase hex, a policy block with only `policy_hash` set, an `http:` `policy_uri`.
-- **pair vectors** (action + AFR): matching pair; issuer mismatch; AFR `iat` before action `iat`; equal `iat` seconds with `iat_ms` ordering decisive; two AFRs for one action; unresolved `prev`; `prev` computed over the bare `envelope.id` instead of the `claimId` (MUST NOT resolve); `prev` set to the action's `anchor.tree_head_root` from a tree of more than one leaf (MUST NOT resolve).
+- **invalid (single receipt):** one per error code in F1–F7, plus an empty `untrusted_classes`, unsorted and duplicated classes, a `null` member value, an unknown top-level key, an unknown key inside a declassification entry, a path containing `@`, a missing or malformed `action_id`, a non-null `prev`, a policy block with only `policy_hash` set, an `http:` `policy_uri`.
+- **pair vectors** (action + AFR): matching pair; issuer mismatch; AFR `iat` before action `iat`; equal `iat` seconds with `iat_ms` ordering decisive; two AFRs for one action; unresolved `action_id`; `action_id` naming a receipt of another claim type (`flow.action.wrong_type`).
 - **`field_root`:** dropping a body member changes `field_root`.
 
 ## Options considered for where this lives
 
 1. **Additive optional field on `ar.action.v1`** (revision 1). Precedent: `delegation_chain` and `agent_id` were added after the freeze under `action/v1.md` §7; the field sits next to the effect it describes. Cost: amends a frozen public spec; the honesty boundary lives in a new section of that spec; verifiers not yet checked against unknown body members (the `aiact.art12` profile validator, third-party verifiers) are exposed.
-2. **Sibling receipt chained to the action with `prev`.** Chosen. Sub-choice AGR `guard.flow` profile vs new family settled above in favour of a new family.
+2. **Sibling receipt referencing the action.** Chosen (decision named `prev`; the Steward ruling on revision 2 moved the link to a body `action_id`). Sub-choice AGR `guard.flow` profile vs new family settled above in favour of a new family.
 3. **`ar.trace.v2` span attributes.** Rejected for the summary: trace is per-run provenance and DISTINCT from AActR by design; good home for per-span detail only.
 4. **Extend `caveats_consumed`.** Rejected: caveats bound authority and are rejected without `credential_id`; data provenance is not authority and applies to mandate-less automation.
 
@@ -199,26 +204,26 @@ No existing claim type changes. `ar.action.v1` receipts and verifiers are untouc
 **Changes required on acceptance (none made by this RFC):**
 - `registry.md`: new row `ar.flow.v1`.
 - Reference envelope: `ar.flow.v1` added to the known claim types (the verify pipeline rejects unknown types as `schema_invalid:claim_type`) and to the policy-field table (unknown types fail as `unknown_claim_type`), with the all-or-none policy rule from F6.
-- `family-consistency.md` §1 chip 23 (proposed; assigned by Stewards). Existing drift noted while checking: the §1 table and `registry.md` stop at chip 21 / have no `ar.screening.v1` row, while `screening/v1.md` §7 and the reference implementation place AScR at chip 22. That drift is fixed separately, before AFR's rows are added; §2 TSA OPTIONAL (upgrade path `free`), §3 subject must-be-null, §4 Status-List non-consumer, §5 packages `@dekimuhq/flow` (verifier + `./issue`) + `@dekimuhq/flow-profiles`, depending on `@dekimuhq/anchors-envelope` only, §6 test floor ≥99; §8.1 `continuity: false`, like the other later members; §10 and §11 do not apply.
-- `CROSS-REFERENCES.md`: an AFR row stating the annotation-link exemption (§Pointer conventions). §1 is headed "same claim_type", but already lists cross-type links within one family (`ar.withdrawal.v1` → `ar.consent.v1`), and AGR, AgTR and AActR use `prev` across families as optional bookkeeping with no row. AFR's REQUIRED cross-family `prev` makes that gap load-bearing, so the header needs a sentence on cross-family annotation links.
+- `family-consistency.md` §1 chip 23 (Steward ruling 2026-12-02). Existing drift noted while checking: the §1 table and `registry.md` stop at chip 21 / have no `ar.screening.v1` row, while `screening/v1.md` §7 and the reference implementation place AScR at chip 22. That drift is fixed separately, before AFR's rows are added; §2 TSA OPTIONAL (upgrade path `free`), §3 subject must-be-null, §4 Status-List non-consumer, §5 packages `@dekimuhq/flow` (verifier + `./issue`) + `@dekimuhq/flow-profiles`, depending on `@dekimuhq/anchors-envelope` only, §6 test floor ≥99; §8.1 `continuity: false`, like the other later members; §10 and §11 do not apply.
+- `CROSS-REFERENCES.md` §2: a row `body.action_id` | `ar.flow.v1` | `ar.action.v1`. No §1 row (AFR has no `prev` chain). Separately noted: AGR, AgTR and AActR use optional cross-family `prev` as bookkeeping with no row in §1, whose header says "same claim_type"; that is an existing documentation gap, not changed here.
 
 ## Security Considerations
 
 - **False assurance** is the main risk and is addressed structurally by F1 (no clean state), the issuer obligation not to mint empty AFRs, and the rendering rule (absence = "not recorded"). Spec and marketing text must say "records which labelled untrusted inputs fed an action and which were declassified"; never "proves no injection", "secure" or "compliant".
 - **Withholding.** An issuer can mint an action receipt and not mint the AFR; under revision 1 it could equally omit the field. **Option 2 adds presenter withholding:** in revision 1 the field sat inside the signed action, so anyone holding the action saw it; now any party presenting the action (not only the issuer) can hand it over without its AFR, and a verifier without access to the anchor log cannot tell. This is an accepted cost of Option 2, and the reason absence renders as "not recorded" and never as a negative.
 - **Issuer-asserted.** An issuer can lie, mislabel, or fail to label. Same trust model as the mandate fields.
-- **Third-party attachment.** Anyone can mint an AFR whose `prev` names someone else's action. The `iss` equality check in pair composition prevents a renderer from presenting it as the action issuer's statement.
-- **Privacy.** Source identifiers and declassification records are committed with fresh salts. `untrusted_classes` is a low-cardinality token; `path` is a policy string constrained by grammar (never a walked data path, no `@`, no whitespace). `record_commit` covers a record containing a hash of the declassified value, guessable for short values, hence salted. `prev` reveals which action the AFR belongs to, which is its purpose; it carries no more than the action's public leaf.
+- **Third-party attachment.** Anyone can mint an AFR whose `action_id` names someone else's action. The `iss` equality check in pair composition prevents a renderer from presenting it as the action issuer's statement.
+- **Privacy.** Source identifiers and declassification records are committed with fresh salts. `untrusted_classes` is a low-cardinality token; `path` is a policy string constrained by grammar (never a walked data path, no `@`, no whitespace). `record_commit` covers a record containing a hash of the declassified value, guessable for short values, hence salted. `action_id` reveals which action the AFR belongs to, which is its purpose; it carries no more than the action's public id.
 - **Linkability.** The existence of an AFR tells a log reader that the action consumed labelled untrusted input. `policy_hash` is stable across receipts for one issuer and links receipts to a policy version; accepted because the policy is published.
 - **Declassification is the weak point by design.** The receipt shows that a human or policy let a labelled value through; it does not say that was wise.
 
 ## Implementation Notes
 
-Rollout if accepted: (1) `action/v1.md` editorial drift fix and the AScR chip/registry drift fix (separate PRs); (2) `flow/v1.md` + vectors (single-receipt and the new pair format) + registry, family-consistency and CROSS-REFERENCES rows; (3) `@dekimuhq/flow` + `flow-profiles` with `verifyFlowBody`, a pair composer, and `mintFlowV1` (which takes the action receipt and derives `prev` and `iss` from it, so the reference kit cannot produce a mismatched pair); envelope registration entries. Issuer-side work (a harness that exports the labels a call consumed, including those in declassification records, and a policy normalizer) and verifier UI rendering follow and are not specified here.
+Rollout if accepted: (1) `action/v1.md` editorial drift fix and the AScR chip/registry drift fix (separate PRs); (2) `flow/v1.md` + vectors (single-receipt and the new pair format) + registry, family-consistency and CROSS-REFERENCES rows; (3) `@dekimuhq/flow` + `flow-profiles` with `verifyFlowBody`, a pair composer, and `mintFlowV1` (which takes the action receipt and derives `action_id` and `iss` from it, so the reference kit cannot produce a mismatched pair); envelope registration entries. Issuer-side work (a harness that exports the labels a call consumed, including those in declassification records, and a policy normalizer) and verifier UI rendering follow and are not specified here.
 
-## Open questions for Stewards
+## Steward rulings on revision 2 (2026-12-02)
 
-1. **`prev` vs a body reference.** This revision keeps the Steward-specified `prev` (leaf hash) and exempts it from generic chain semantics. The alternative is `prev: null` plus a body field `action_id` (the action's envelope id), following the `CROSS-REFERENCES.md` §2 cross-family-ref pattern. That fits the existing resolve-by-id hook and the "§1 = successor chain" model with no exemption, but the link is then outside the envelope field the decision named. Recommendation: the body reference, if Stewards are willing to revisit that detail; the rest of this RFC is unchanged either way.
+1. **Link:** body reference `action_id` (the action's envelope id) with `prev: null`, as recommended, instead of a `prev` leaf-hash link. It uses the existing resolve-by-id hook and the `CROSS-REFERENCES.md` §2 composition pattern, and needs no exemption from chain semantics.
 2. **Chip 23**, after the AScR chip 22 drift is fixed.
 
 ## Review log
@@ -226,6 +231,7 @@ Rollout if accepted: (1) `action/v1.md` editorial drift fix and the AScR chip/re
 - **Revision 1, adversarial review 2026-11-27** (fresh context): 1 blocker, 6 serious, 1 minor, verdict revise-then-draft. All eight addressed in revision 1: clean state dropped; issuer label-collection gap named; AGR/AScR precedent added; rules moved to the base verifier; closed enum and `tracked` removed; `policy_hash` renamed, normalized, published; `path` grammar and per-commit salt freshness added; `approval_ref` aligned with `oversight_ref`.
 - **Revision 2, 2026-12-02.** Steward chose Option 2. Wire format moved to `ar.flow.v1`; `ar.action.v1` amendments (§4.9 text, `verifyActionBody` rules, `mintActionV2`) deleted; `flow_policy` replaced by the envelope policy block; error codes, vectors and rendering redone for a receipt pair; withholding and third-party attachment added to Security Considerations. **Family consistency checked by hand** against `family-consistency.md` (§1 chip, §2 TSA, §3 subject, §4 Status List, §5 packages, §6 test floor, §8.1 continuity, §10/§11), `registry.md` (`ar.flow` unused) and `CROSS-REFERENCES.md` (same-claim-type `prev` gap, above). No family table is changed by this revision, so the `anchors-invariant-check` workflow was not run; it runs with step (2) of the rollout.
 - **Revision 2, adversarial review 2026-12-02** (fresh context, against the spec files and the reference implementation): 1 blocker, 7 serious, 4 minor, verdict revise. All twelve addressed: `prev` defined as the claimId leaf hash and distinguished from `anchor.tree_head_root`; pointer conventions stated and the generic chain-walk exemption written; envelope registration entries added to acceptance changes; private-implementation references removed and the declassification record defined here; rendering table covers every pair outcome; pair-vector format proposed; obligations restated as asserted and presenter withholding added; `iat` comparison specified; AGR quotes corrected; AScR chip drift noted and chip 23 proposed; class rendering, non-PII wording and `field_root` aligned.
+- **Revision 2.1, 2026-12-02.** Applied the two Steward rulings: `prev` link replaced by body `action_id` (with `prev: null`, new rule F7 and code `flow.action.wrong_type`), chain-walk exemption removed as no longer needed, vectors and CROSS-REFERENCES change redone; chip 23 fixed.
 
 ## References
 
