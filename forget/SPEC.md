@@ -38,6 +38,7 @@ It does **not** evidence:
 - that data the issuer never held, or that left through a third party, was erased — the roster covers what the issuer manages;
 - more than the issuer's retention discipline allows: the construction is only as strong as the wrapped key being the single copy, held under a short or no backup window (§7.3);
 - that the signer is the authority you expect. Signature validity is not trust; the key must be resolved out of band (§6.1, §7.1).
+- that a trained model no longer reproduces, reveals or "knows" the subject's data. A model-disposition receipt (§5) attests a **procedure** the signer states it performed, not the behaviour of the resulting model (§5.5).
 
 The receipts are **tamper-evident by construction** (every signed field is recomputed at verification; any change invalidates the signature) and **independently verifiable** (no call to the issuer is needed). The format is **designed to support** a GDPR Art. 17 erasure record; whether a given receipt satisfies a particular legal obligation is a question for the relevant authority. This document is not legal advice.
 
@@ -243,8 +244,8 @@ Record deletion can be insufficient where personal data was used to train a mode
 |---|---|---|
 | `not_trained` | The data never entered any training or fine-tuning pipeline. | **Forbidden** — no training roots. |
 | `scoped_exclusion` | The data was held but excluded from training by a documented filter. | **Forbidden** — no training roots. |
-| `retrained` | The model was retrained from a set with the subject removed. | **Required** — `trainingRootBefore` + `trainingRootAfter` signed in; non-inclusion evidence at verification. |
-| `unlearned` | Machine unlearning was applied (approximate removal). | **Required** — same as `retrained`. |
+| `retrained` | The model was retrained from a training set with the subject removed (the roster root before and after is signed in). | **Required** — `trainingRootBefore` + `trainingRootAfter` signed in; non-inclusion evidence at verification. |
+| `unlearned` | A machine-unlearning procedure was applied. Unlearning is approximate by nature; the receipt does not say how well it worked. | **Required** — same as `retrained`. |
 
 For `not_trained` / `scoped_exclusion` there is nothing to prove in a tree: the claim rests on the signed `rationale` and the signer's trust anchor. The **shape invariant** — evidence roots present *iff* the disposition is `retrained` or `unlearned` — is enforced at minting and again at verification.
 
@@ -288,6 +289,19 @@ Because `rationale` is free text that gets signed and later displayed, it is nor
 ```
 
 The training-set rosters use exactly the §3 construction — one proof system covers "absent from the active set" and "absent from the training set".
+
+### 5.5 What a disposition receipt attests
+
+A model-disposition receipt attests a **procedure**, as the signer states it:
+
+- `not_trained`: the data never entered a training or fine-tuning pipeline.
+- `scoped_exclusion`: a documented filter kept the data out of training.
+- `retrained`: a model was rebuilt from a training set that, by the signed roster, no longer contains the subject.
+- `unlearned`: an unlearning method was applied to a model.
+
+It does **not** attest, and an implementation MUST NOT present it as attesting, that the model "forgot", "no longer knows" or "can no longer reproduce" the subject's data. Model behaviour is not something a Merkle proof or a signature can show: for `retrained` the non-inclusion proof covers the **training-set roster**, not the weights; for `unlearned` the same roster evidence is required, but the removal it describes is approximate; for `not_trained` / `scoped_exclusion` the claim rests on the signer's word and trust anchor (§5.1). The receipt also says nothing about other models, other copies of the weights, or data the signer did not enrol in a roster.
+
+Wording for displays and verifier output: "the signer states that the model was retrained without this subject" (or "…that an unlearning method was applied"), never "this model has forgotten the subject".
 
 ---
 
@@ -363,7 +377,7 @@ The public verifier does **not** currently evaluate roster roots, non-inclusion 
 
 ### 7.2 What a valid bundle does and does not say
 
-See §1.1. In particular, non-inclusion shows absence from **the published signed roster**, not from "the issuer's current data" in some broader sense. The roster is honest only to the extent that the issuer builds it from the real set of held subjects; the construction makes the *roster* tamper-evident, not the issuer's inventory process.
+See §1.1. In particular, non-inclusion shows absence from **the published signed roster**, not from "the issuer's current data" in some broader sense. The roster is honest only to the extent that the issuer builds it from the real set of held subjects; the construction makes the *roster* tamper-evident, not the issuer's inventory process. Likewise, a valid model-disposition receipt evidences a stated procedure, not what a model can or cannot output (§5.5).
 
 ### 7.3 The retention invariant (operational, not cryptographic)
 
@@ -435,6 +449,10 @@ Every file in [`examples/`](examples/) was generated by the reference implementa
 ## 11. Versioning and changelog
 
 `forget.*.v1` wire shapes are frozen. New fields are additive and OPTIONAL with graceful degradation (absent, never `null`); anything that changes the canonical bytes of an existing valid receipt is a `.v2` kind.
+
+### Editorial — 2026-12-04
+
+No wire change. §1.1, §5.1, §5.5 and §7.2 state that a model-disposition receipt attests a procedure (retrained without the subject, an unlearning method applied, or a documented exclusion), never that a model "forgot" the subject.
 
 ### 1.0 — 2026-10-19 — first public release
 
