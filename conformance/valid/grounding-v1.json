@@ -1,0 +1,80 @@
+{
+  "description": "Valid ar.grounding.v1 receipt, written from grounding/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.grounding.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "grounding.rag",
+      "answer_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "sources": [
+        {
+          "source_id": "doc-1",
+          "source_commit": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "media_type": "text/plain"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "c1",
+          "claim_commit": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        {
+          "claim_id": "c2",
+          "claim_commit": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        }
+      ],
+      "citations": [
+        {
+          "claim_id": "c1",
+          "source_id": "doc-1",
+          "start": 0,
+          "end": 40,
+          "span_commit": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+          "support": "supported",
+          "score": 0.82
+        }
+      ],
+      "coverage": 0.5,
+      "grounded_count": 1,
+      "scorer": {
+        "method": "lexical_overlap",
+        "name": "example/grounding-check",
+        "version": "1.0.0",
+        "threshold": 0.6
+      },
+      "scored_at": "2026-05-24T23:59:00.000Z",
+      "field_root": "sha256:759462c5483f02cabe61ad09ec30ca7edb39589e3097f4d25cb0e368a8d35fa4"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000104",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "FKLkSgEqaLw91pZRx096OdEau0AZVC--TSuLJV57w47vYfJtY-BswYNf2KTef4Lzje_J3JnZ6UHrERMEyZ1vCQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.grounding.v1"
+  }
+}

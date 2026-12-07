@@ -1,0 +1,54 @@
+{
+  "description": "Valid ar.guard.v1 receipt, written from guard/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.guard.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "guard.input",
+      "ruleset_id": "example/prompt-guard",
+      "ruleset_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "ruleset_version": "1.0.0",
+      "content_commit": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "decision": "pass",
+      "matched_rules": [],
+      "detector": {
+        "engine": "deterministic",
+        "name": "example/prompt-guard",
+        "version": "1.0.0"
+      },
+      "screened_at": "2026-05-24T23:59:00.000Z",
+      "field_root": "sha256:cc3dc4e930d2d0db44833471ada555c295093337e463340032047929983608f8"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000105",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "fNunXRl2GOBIT5eWad2-fXYM9M0gu43eEghjygfjQacZYWly10V4qBGCQmvEJe8nYheVd3rcscjv66UQ6Gz8BQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.guard.v1"
+  }
+}

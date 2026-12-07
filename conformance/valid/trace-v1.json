@@ -1,0 +1,60 @@
+{
+  "description": "Valid ar.trace.v1 receipt, written from trace/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.trace.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "agent.trace",
+      "request_id_commit": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "capability": "example.draft",
+      "stages": [
+        {
+          "stage": "validate",
+          "ms": 12,
+          "status": "ok"
+        },
+        {
+          "stage": "execute",
+          "ms": 98,
+          "status": "ok"
+        }
+      ],
+      "outcome": "ok",
+      "trace_commit": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "started_at": "2026-05-24T23:59:00.000Z",
+      "total_ms": 110,
+      "field_root": "sha256:a0e3525a8970f66c1b79dc7dd120fadb0bcf988e6c3b43421b7873bf8392f21d"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000109",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "iweodnr5ReGOsS1Vl6hJtLUKRlROKjLVNzZt4___hJiyxAHqR2nzGRfnil7F4VK8qGRrU60MoiX38UdF79IgDA"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.trace.v1"
+  }
+}
