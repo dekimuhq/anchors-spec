@@ -3,7 +3,8 @@
 **Authors:** Dekimu
 **Status:** Draft
 **Created:** 2026-05-25
-**Target version:** v1.3 (envelope)
+**Target version:** v1.3 (envelope)  
+**Implementation:** partial, and different from this text for hybrid signing. `@dekimuhq/anchors-envelope` implements `sig_alg: "ml-dsa-65"`. Hybrid signing shipped as the separate fields `sig2`, `sig2_alg`, `sig2_key` and `sig_min_alg` (see the [envelope field table](../envelope/README.md)); the `ed25519+ml-dsa-65` value and the `sig_alg_unknown` error below are not implemented, and the library answers `unsupported_sig_alg`. verify.dekimu.com checks Ed25519 `sig` only.
 
 ---
 
