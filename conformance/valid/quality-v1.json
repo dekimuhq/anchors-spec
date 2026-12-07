@@ -1,0 +1,56 @@
+{
+  "description": "Valid ar.quality.v1 receipt, written from quality/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.quality.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "quality.output",
+      "suite_id": "example.suite.golden.v1",
+      "suite_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "scorer": {
+        "kind": "deterministic"
+      },
+      "result": {
+        "score": 0.92,
+        "verdict": "pass",
+        "threshold": 0.85,
+        "cases_total": 50,
+        "cases_passed": 46
+      },
+      "ran_at": "2026-05-24T23:59:00.000Z",
+      "output_commit": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "field_root": "sha256:6f94844436a69a2ed35a9de5ba110795e0dc9d25c43811941f8c53cfe7328c9f"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000106",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "5DdUKqGkRsmDxBOkYbTv_N-nIJ_z9YTnAf97VSnGvb_zmJFSWp2pWLY_0oW9XI2FQkYM4CqS7Pm7H37-UY_7CQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.quality.v1"
+  }
+}

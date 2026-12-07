@@ -2,7 +2,7 @@
 
 Wire type: `ar.delegation.v1`
 
-Records delegation of authority and scope. Six event types: `delegation.granted`, `delegation.revoked`, `delegation.suspended`, `delegation.reinstated`, `delegation.scope_amended`, `delegation.expired`. Designed for GDPR Art. 28 (processor), AI Act Arts. 14/26 (deployer/overseer).
+Records delegation of authority and scope. Six event types, in `body.event`: `grant`, `revoke`, `narrow`, `renew`, `suspend`, `resume`. Designed for GDPR Art. 28 (processor), AI Act Arts. 14/26 (deployer/overseer).
 
 ## Reference Implementation
 

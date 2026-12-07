@@ -95,9 +95,11 @@ Placeholder values only. Envelope fields (`id`, `iss`, `iss_key`, `subject`, `ex
   "rationale_uri": "https://representative.example/policy/authorisation",
   "rationale_hash": "sha256:<64 hex>",
   "qts_attestation_hash": null,
-  "field_root": "<computed per envelope spec>"
+  "field_root": "sha256:<64 hex>"
 }
 ```
+
+`field_root` is added by the issuer at mint: `sha256:<hex>` of the RFC 6962 leaf prefix (`0x00`) concatenated with the same canonical JSON used for signing, of the whole body *without* `field_root`.
 
 The matching revocation body:
 
@@ -106,7 +108,7 @@ The matching revocation body:
   "event": "revoke",
   "profile": "gdpr.dsr.authorised-agent",
   "qts_attestation_hash": null,
-  "field_root": "<computed per envelope spec>"
+  "field_root": "sha256:<64 hex>"
 }
 ```
 

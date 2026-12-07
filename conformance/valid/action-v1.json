@@ -1,0 +1,50 @@
+{
+  "description": "Valid ar.action.v1 receipt, written from action/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.action.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "hub.automation",
+      "verb": "example.remind",
+      "rule_id": "r1",
+      "recipe_id": "example-recipe",
+      "outcome": "executed",
+      "executed_at": "2026-05-24T23:59:00.000Z",
+      "decision_commit": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "params_commit": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "request_id_commit": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "field_root": "sha256:7bbaecc3a49416758bc75b2682404931e86b1f3f351757fa53d2dba078b17e2d"
+    },
+    "policy_uri": "https://example.com/policies/example-policy",
+    "policy_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "policy_version": "1.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000101",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "U3WL7u9YeYjpetPJhMY8FyNqNk3D0WqJCyWTXrprL9PXN1RfaJKiqfwbgkSs95Kl6ltSl0PalfIRpF6psSALDw"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.action.v1"
+  }
+}

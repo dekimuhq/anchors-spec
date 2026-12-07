@@ -10,6 +10,9 @@ conformance/
     apr-provenance-v1.json
     acr-consent-v1.json
     arr-erasure-v1.json
+    action-v1.json  compliance-v1.json  delegation-v1.json  grounding-v1.json
+    guard-v1.json   quality-v1.json     redaction-v1.json   screening-v1.json
+    trace-v1.json   trace-v2.json
   invalid/            Intentionally malformed receipts that MUST be rejected
     sig-invalid.json
     claim-type-unknown.json
@@ -62,6 +65,13 @@ Each JSON file follows this schema:
 | `iat_ms_mismatch` | `iat_ms` does not equal `Date.parse(iat)` |
 | `predicate_operator_not_allowed` | Predicate AST contains an operator outside `JSON_LOGIC_ALLOWLIST_V1_2` |
 
+## Coverage
+
+13 of the 30 claim types have a valid vector. The ten added for the families with a
+published body spec were written from that spec, not from the reference
+implementation's output. The other claim types have no vector until their body spec
+is published.
+
 ## Issuer key
 
 All vectors use a deterministic Ed25519 key derived from a 32-byte seed of `0xAA`:
@@ -99,7 +109,9 @@ From the `anchors/` workspace root:
 node --experimental-strip-types scripts/generate-conformance-vectors.ts
 ```
 
-The script uses a fixed Ed25519 seed, so output is deterministic. Re-running produces byte-identical files.
+The script uses a fixed Ed25519 seed, so output is deterministic. Re-running produces byte-identical files. It
+writes the three APR, ACR and ARR vectors and the invalid ones. The other ten are hand-written receipts signed
+with the same seed.
 
 ## Envelope version
 

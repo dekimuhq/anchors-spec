@@ -53,6 +53,8 @@ These are all the top-level fields. A verifier MUST reject a receipt that carrie
 | `sig_min_alg` | `string \| null` | optional | signed | 1.3 | draft | Weakest signature algorithm a verifier may accept for this receipt |
 | `incl` | `object` | optional | excluded | 1.4 | draft | Transparency-log inclusion block, attached after signing |
 
+`cause` values: `manual`, `scheduled`, `event`, `api`, `regulatory_request`, `rectification`, `erasure_request`, `portability_request`, `objection`, `automated_decision_review`, `breach`, `review_cycle`, `material_change`.
+
 #### Policy fields
 
 `policy_uri`, `policy_hash` and `policy_version` are checked together, by `claim_type`:

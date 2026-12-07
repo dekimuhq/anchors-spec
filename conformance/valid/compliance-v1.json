@@ -1,0 +1,87 @@
+{
+  "description": "Valid ar.compliance.v1 receipt, written from compliance/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.compliance.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "compliance.bundle",
+      "workspaceId": "ws_example",
+      "controller": {
+        "entityName": "Example Controller",
+        "registeredAddress": null,
+        "contactEmail": null
+      },
+      "regulation": {
+        "manifestId": "gdpr",
+        "manifestVersion": "1.2.0",
+        "manifestHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "coverage": {
+        "applicable": 2,
+        "satisfied": 1,
+        "ratio": 0.5
+      },
+      "constituents": {
+        "ropa": {
+          "status": "gap",
+          "reason": "fictional: register not generated"
+        },
+        "dpia": {
+          "status": "not_applicable",
+          "reason": "no high-risk processing",
+          "basis": "engine:gdpr.dpia=not-applicable"
+        },
+        "obligations": {
+          "ref": "report",
+          "contentHash": "sha256:c20c516ac1695aea8b0f0ca594abe766493fd824e8cb68122564375407f71581",
+          "satisfiedObligations": [
+            "gdpr.records"
+          ],
+          "embedded": {
+            "kind": "compass.passport.public",
+            "manifestId": "gdpr",
+            "manifestVersion": "1.2.0",
+            "applicable": 2,
+            "satisfied": 1,
+            "obligations": [
+              "gdpr.records"
+            ]
+          }
+        }
+      },
+      "generated_at": "2026-05-24T23:59:00Z",
+      "field_root": "sha256:6672cab58cd4ecfc2744ea6c0b57a4756d5889369b379713218152cd8b5b9dde"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000102",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "vvkLrJkRm3enP1oeFohugFcQuVC2GGn_jR7QIlP0EczUTmqC08K5y7i1wn2bTK01mS-vyTTkCuEDgLr7xpAyCw"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.compliance.v1"
+  }
+}

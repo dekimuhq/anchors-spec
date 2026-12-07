@@ -1,0 +1,62 @@
+{
+  "description": "Valid ar.screening.v1 receipt, written from screening/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.screening.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "screening.list",
+      "screen_id": "01J5FAKE000000000000000002",
+      "list": {
+        "id": "eu-fsf",
+        "file_name": "20260523-FULL-EXAMPLE.xml",
+        "file_date": "2026-05-23T00:00:00.000Z",
+        "file_sha256": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "parsed_sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "entry_count": 10,
+        "fetched_at": "2026-05-24T03:00:00.000Z"
+      },
+      "matcher": {
+        "name": "@example/matcher",
+        "version": "0.2.0",
+        "threshold": 0.85
+      },
+      "subject_commit": "sha256:0b9fe3d2f30b360ae445d011488600ed0271703f3b1db394dbeef01d6be21f82",
+      "result": "none_at_threshold",
+      "candidates": [],
+      "trigger": "manual",
+      "screened_at": "2026-05-24T23:59:00.000Z",
+      "field_root": "sha256:e8b38c8c6642b490ec9df964a15fd64903ef05c02c43a2e35d55d8041e0d790d"
+    },
+    "policy_uri": null,
+    "policy_hash": "sha256:8ace92c6c6b8e1e54d4378e36b8dadcbacc6b2753897a9e8c52e459ce29e8075",
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000108",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "wYOsbKGhKp2HBZN-OrV8cb3E8WX3nfnIERE_pcPs6hPUdUX4IdTSQ1p1-I9md_Rhiz1ou0bxil_M4H7OyXAlBA"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.screening.v1"
+  }
+}

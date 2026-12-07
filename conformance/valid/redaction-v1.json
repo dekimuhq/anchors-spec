@@ -1,0 +1,55 @@
+{
+  "description": "Valid ar.redaction.v1 receipt, written from redaction/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.redaction.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "redaction.prompt",
+      "counts": {
+        "EMAIL": 2,
+        "IBAN": 1,
+        "VAT": 0,
+        "PHONE": 0,
+        "CARD": 0,
+        "CLIENT": 0
+      },
+      "ruleset_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "input_commit": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "output_commit": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "commit_alg": "sha256",
+      "redactor": "example-redactor@1.0.0",
+      "field_root": "sha256:c3032ffaa5e985f5ac4788d3c63cad064a45f9cc40f723495bd96f46f9abe5a8"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000107",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "WKqiyMwPOOAolUFqJhrU5PqHpr7BOuir-_hC21wys0wHYZt3d6kd9uILCpZZAW8qu7lUerruj6n4FkqNdcmVAQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.redaction.v1"
+  }
+}
