@@ -426,6 +426,8 @@ Added in envelope 0.13.0 (2026-05-21). Decision: `2026-05-21-countersig-key-enve
 | Awaiting countersig | present | absent | "Awaiting countersignature from identified key" |
 | Full verification | present | present | Ed25519 cryptographic verification of countersig against `countersig_key` |
 
+**Reference implementation.** `@dekimuhq/anchors-envelope` and the family verify pipelines do not check `countersig`, and a successful result says nothing about it. A verifier built on them MUST apply the table above itself before it reports a countersignature.
+
 **Planned consumer:** EUDI Wallet integration (subject countersigns consent/notice receipts). No family member ships EUDI support in v1; the field is the forward-compatible prerequisite.
 
 ---
