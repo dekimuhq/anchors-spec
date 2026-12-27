@@ -44,7 +44,7 @@ These are all the top-level fields. A verifier MUST reject a receipt that carrie
 | `iat_ms` | `number` | optional | signed | 1.2 | normative | `iat` in Unix milliseconds; if present it MUST match `iat` |
 | `kind` | `string \| null` | optional | signed | 1.2 | normative | `observation`, `decision` or `null` |
 | `cause` | `string \| null` | optional | signed | 1.2 | normative | Issuance trigger (closed, additive-only enum) |
-| `predicate` | `object \| null` | optional | signed | 1.2 | normative | JSON Logic condition from the allowed operator set, which MUST evaluate to `true`; forbidden on `ar.provenance.v1` and `ar.batch.v1` |
+| `predicate` | `object \| null` | optional | signed | 1.2 | normative | JSON Logic condition from the allowed operator set, which MUST evaluate to `true`; forbidden on `ar.provenance.v1` and `ar.batch.v1`. Evaluated against the pre-signature object, never the received envelope |
 | `countersig_key` | `string \| null` | optional | signed | 1.2 | normative | Key allowed to countersign, `<alg>:<base64url raw key>` |
 | `sig_alg` | `string` | optional | signed | 1.3 | draft | Algorithm of `sig`; absent means `ed25519` ([RFC-001](../rfcs/RFC-001-sig-alg-discriminator.md)) |
 | `sig2` | `string \| null` | optional | excluded | 1.3 | draft | Second (hybrid) signature over the same bytes as `sig` |
