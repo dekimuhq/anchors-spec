@@ -26,13 +26,10 @@
       "tree_size": 1,
       "log_time": "2026-05-25T00:00:00Z"
     },
-    "sig": "sEKNBO6ASM_sL5N0SLuVvmFHlFsVZK_UYXiqlOzWHYgEPxFjh4aiwvbhYDnM1Jr9g5LpGfCZFxJNpU9dgbOHCg",
+    "sig": "hW2xZDL_n-Xbhmio5N8K7hQIV38IGexfh9jPMxXzULcoiU18HFDUGDtHVqpdGUbliTIMkOCFQh2i5ucYdV7wBw",
     "countersig": null,
     "body": {
-      "kind": "ar.consent.v1",
       "profile": "gdpr.art7",
-      "iss": "did:web:example.com",
-      "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
       "sub_commit": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "purposes": [
         "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
@@ -40,12 +37,8 @@
       "lawful_basis": "6(1)(a)",
       "policy_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
       "granted_at": "2026-05-25T00:00:00Z",
-      "prev": null,
-      "field_root": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "anchor": null,
-      "sig": "",
-      "countersig": null,
-      "qts_attestation_hash": null
+      "qts_attestation_hash": null,
+      "field_root": "sha256:eee6f976351defa8734a9815827f11cb467a3f0e7a58809ee60f6ac73ac43ef1"
     }
   },
   "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
