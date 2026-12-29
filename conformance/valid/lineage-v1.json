@@ -1,0 +1,59 @@
+{
+  "description": "Valid ar.lineage.v1 receipt, written from alr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000208",
+    "claim_type": "ar.lineage.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": null,
+    "iat": "2026-12-20T10:00:00.000Z",
+    "iat_ms": 1797760800000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "derived_from",
+      "profile": "aiact.art13.transparency",
+      "artifact_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "event_at": "2026-12-20T09:00:00.000Z",
+      "qts_attestation_hash": null,
+      "parents": [
+        {
+          "artifact_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "parent_apr_id": null,
+          "parent_alr_id": null,
+          "uri": null
+        }
+      ],
+      "successor": null,
+      "transform_claim": {
+        "summary": "fine-tune on support tickets",
+        "uri": null
+      },
+      "disclosure": null,
+      "field_root": "sha256:eacc960214e7eb84368b112fba226a645217d0aad8c0c70ed085b48175c1f66e"
+    },
+    "policy_uri": "https://example.com/lineage-policy",
+    "policy_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "policy_version": "1.0.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-12-20T10:00:00.000Z"
+    },
+    "sig": "Z9H3_EsM1VBb_2nnhXjWTISCefQ7gzty0HZUaJb5SDVGbM19RD8PtqDyPhLXD3SOsEEeGxhGBa6UMBR3T3-iCA"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.lineage.v1"
+  }
+}

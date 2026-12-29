@@ -1,0 +1,70 @@
+{
+  "description": "Valid ar.notice.v1 receipt, written from anr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000209",
+    "claim_type": "ar.notice.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": null,
+    "iat": "2026-12-20T10:00:00.000Z",
+    "iat_ms": 1797760800000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "notice.presented",
+      "profile": "notice.art13.collected_direct",
+      "lang_tag": "en",
+      "lang_inferred": null,
+      "qts_attestation_hash": null,
+      "jurisdiction": "EU",
+      "delivery_channel": "web",
+      "render_uri": "https://example.com/privacy/v3",
+      "rights_surface": [
+        "art15",
+        "art16",
+        "art17",
+        "art18",
+        "art20",
+        "art21"
+      ],
+      "subject_age_band": null,
+      "data_source": null,
+      "collection_horizon": null,
+      "data_acquired_at": null,
+      "layer_uris": null,
+      "ai_system_kind": null,
+      "ai_system_provider_did": null,
+      "aer_id": null,
+      "ack_method": null,
+      "supersedes_anr_id": null,
+      "cessation_reason": null,
+      "base_anr_id": null,
+      "translation_provenance_alr_id": null,
+      "joint_controllers": null,
+      "field_root": "sha256:6c1427a3722ad4ac830a5df11f5120771d7f4026adb99ffa6d8858b2697e14f1"
+    },
+    "policy_uri": "https://example.com/privacy/v3",
+    "policy_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "policy_version": "1.0.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-12-20T10:00:00.000Z"
+    },
+    "sig": "0A3Fq_cAXWvNMz1V5qKzMgiPB6oxEtK8tNpQa1Szn7ARXwAxUK8bXOY0iQHidSWDJBTUnCh39CIpgFIgq2kFCA"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.notice.v1"
+  }
+}

@@ -12,5 +12,5 @@ Records DPIA and prior-consultation lifecycle. Eleven event types from threshold
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1.md](v1.md).
 Reference implementation: shipped (v0.4.x on GitHub Packages).

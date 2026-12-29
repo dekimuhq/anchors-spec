@@ -12,5 +12,5 @@ Records privacy notice delivery and acknowledgement. Six event types covering no
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1](v1.md).
 Reference implementation: shipped (v0.4.x on GitHub Packages).

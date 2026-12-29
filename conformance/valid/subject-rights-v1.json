@@ -1,0 +1,46 @@
+{
+  "description": "Valid ar.subject_rights.v1 receipt, written from asr/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.subject_rights.v1",
+    "iss": "did:web:example.com",
+    "subject": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "request.received",
+      "subject_rights_request_id": "dsr-example-0001",
+      "channel": "web_form",
+      "received_at": "2026-05-24T09:00:00Z",
+      "deadline_at": "2026-06-24T09:00:00Z",
+      "qts_attestation_hash": null
+    },
+    "policy_uri": "https://example.com/policies/example-policy",
+    "policy_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "policy_version": "1.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000111",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "ybmDZJjVv6X4_O_N9f4AHFSMTLEkuzqAd0fd7Ag-ThQhwOPQoTZP9PPP7eJSFCkDwYUFv786Ev7RV51Ak_PPDQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.subject_rights.v1"
+  }
+}

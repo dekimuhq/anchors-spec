@@ -12,19 +12,19 @@ Specification documents for the **Anchored Receipts** protocol family — **22 f
 | Acronym | Wire type | Name | Spec status |
 |---------|-----------|------|-------------|
 | APR | `ar.provenance.v1` | Agent Provenance Receipts | [Full spec](apr/v1.md) |
-| ACR | `ar.consent.v1` / `ar.withdrawal.v1` / `ar.modification.v1` | Anchored Consent Receipts | [Partial](acr/) |
-| ARR | `ar.erasure.v1` / `ar.expiry.v1` / `ar.hold.v1` / `ar.anonymization.v1` / `ar.archive.v1` / `ar.batch.v1` | Anchored Retention Receipts | [Placeholder](arr/) |
-| ALR | `ar.lineage.v1` | Anchored Lineage Receipts | [Placeholder](alr/) |
-| ANR | `ar.notice.v1` | Anchored Notice Receipts | [Placeholder](anr/) |
-| ASR | `ar.subject_rights.v1` | Anchored Subject-Rights Receipts | [Placeholder](asr/) |
-| ABR | `ar.breach.v1` | Anchored Breach Receipts | [Placeholder](abr/) |
-| AIR | `ar.impact.v1` | Anchored Impact Receipts | [Placeholder](air/) |
-| ATR | `ar.transfer.v1` | Anchored Transfer Receipts | [Placeholder](atr/) |
-| APuR | `ar.purpose.v1` | Anchored Purpose Receipts | [Placeholder](apur/) |
-| AER | `ar.evaluation.v1` | Anchored Evaluation Receipts | [Placeholder](aer/) |
-| AAR | `ar.attestation.v1` | Anchored Attestation Receipts | [Placeholder](aar/) |
+| ACR | `ar.consent.v1` / `ar.withdrawal.v1` / `ar.modification.v1` | Anchored Consent Receipts | [Full spec](acr/v1.md) |
+| ARR | `ar.erasure.v1` / `ar.expiry.v1` / `ar.hold.v1` / `ar.anonymization.v1` / `ar.archive.v1` / `ar.batch.v1` | Anchored Retention Receipts | [Full spec](arr/v1.md) |
+| ALR | `ar.lineage.v1` | Anchored Lineage Receipts | [Full spec](alr/v1.md) |
+| ANR | `ar.notice.v1` | Anchored Notice Receipts | [Full spec](anr/v1.md) |
+| ASR | `ar.subject_rights.v1` | Anchored Subject-Rights Receipts | [Full spec](asr/v1.md) |
+| ABR | `ar.breach.v1` | Anchored Breach Receipts | [Full spec](abr/v1.md) |
+| AIR | `ar.impact.v1` | Anchored Impact Receipts | [Full spec](air/v1.md) |
+| ATR | `ar.transfer.v1` | Anchored Transfer Receipts | [Full spec](atr/v1.md) |
+| APuR | `ar.purpose.v1` | Anchored Purpose Receipts | [Full spec](apur/v1.md) |
+| AER | `ar.evaluation.v1` | Anchored Evaluation Receipts | [Full spec](aer/v1.md) |
+| AAR | `ar.attestation.v1` | Anchored Attestation Receipts | [Full spec](aar/v1.md) |
 | ADR | `ar.delegation.v1` | Anchored Delegation Receipts | [Placeholder](adr/) |
-| ATokR | `ar.tokenization.v1` | Anchored Tokenization Receipts | [Placeholder](atokr/) |
+| ATokR | `ar.tokenization.v1` | Anchored Tokenization Receipts | [Full spec](atokr/v1.md) |
 
 ### Agent-era receipt types
 
