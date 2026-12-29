@@ -1,0 +1,49 @@
+{
+  "description": "Valid ar.withdrawal.v1 receipt, written from acr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000201",
+    "claim_type": "ar.withdrawal.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": "sha256:394926ce221a5d691033d129f4ca5f444eebc03dd220fd1153884a653a0576b8",
+    "iat": "2026-12-15T12:00:00Z",
+    "iat_ms": 1797336000000,
+    "exp": null,
+    "prev": "01J5CONFORMANCE00000000002",
+    "body": {
+      "profile": "gdpr.art7",
+      "sub_commit": "sha256:394926ce221a5d691033d129f4ca5f444eebc03dd220fd1153884a653a0576b8",
+      "purposes": [
+        "sha256:98c9d816fd895f119d930ee3c4f860a60fb26a90d8c62ad90149bf2b514a608d"
+      ],
+      "lawful_basis": "6(1)(a)",
+      "policy_hash": "sha256:700831af89f4d084f5a2f923e11a77aded82bcfd412f3f3f334fbc24397fad7c",
+      "granted_at": "2026-12-15T12:00:00Z",
+      "field_root": "sha256:7b65595ad1560bf9cd503219ce1c6f385f9b5a3fb88b6db4b75449c92ec80078",
+      "qts_attestation_hash": null
+    },
+    "policy_uri": "https://example.com/privacy-policy",
+    "policy_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "policy_version": "3",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-12-15T12:00:00Z"
+    },
+    "sig": "bB62TijNucET2Xucrp_vpn1Tof7nXIHXN1eefAaBTgH8fb2jMSk9-K4hFG9oa9iaxnrW3sj2n67B654P1eJ2Cg"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.withdrawal.v1"
+  }
+}

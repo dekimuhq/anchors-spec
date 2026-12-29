@@ -1,0 +1,60 @@
+{
+  "description": "Valid ar.batch.v1 receipt, written from arr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000207",
+    "claim_type": "ar.batch.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "iat": "2026-11-19T10:00:05Z",
+    "iat_ms": 1795082405000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "gdpr.art5e",
+      "target_kind": "subject",
+      "salt_epoch": "2026-11",
+      "policy_hash": "sha256:d3e6f97ee2a1d0f8a81afe2dcb1a99344ae71e7f971e54b41e039721d55712ae",
+      "policy_uri": "https://controller.example/retention",
+      "policy_version": "1.0.0",
+      "trigger": "scheduled",
+      "trigger_receipt": null,
+      "event_at": "2026-11-19T10:00:00Z",
+      "granted_at": "2026-11-19T10:00:05Z",
+      "effective_until": null,
+      "batch_event_kind": "ar.expiry.v1",
+      "target_root": "sha256:fd03ab4e81972af4052b8107ee7d4593e2ac2d044c34f8cd5b75e5f935b10b25",
+      "target_count": 2,
+      "state_snapshot_root": "sha256:98ca78cf939913bc129e99fd7d53d9e104be73565d83574b0d0eaa91fc88d9cd",
+      "field_root": "sha256:e9294fa4a8e78f7fb1181e11033aa576fa710a4b1c2fc8e08af1e2ec01010ad7",
+      "qts_attestation_hash": null,
+      "profile_attributes": {
+        "retention_basis_commit": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        "original_collection_at": "2021-11-19T00:00:00Z"
+      }
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": null,
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-11-19T10:00:05Z"
+    },
+    "sig": "shXxYKhjEIUlzXqxa-IqedETyY3jszQYph8psv_ajqbg_Hhb9oGDoOf2YUGppfsfsSWQTTGwAWLrS8VY9tKtDw"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.batch.v1"
+  }
+}

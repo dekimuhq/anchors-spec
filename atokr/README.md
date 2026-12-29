@@ -12,5 +12,5 @@ Records PII tokenization lifecycle: token issued, redeemed, revoked, rotated. Sa
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1.md](v1.md).
 Reference implementation: shipped (v0.1.x on GitHub Packages).

@@ -12,5 +12,5 @@ Records data-subject rights requests across the GDPR Arts. 15/16/17/18/20/21 lif
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1](v1.md).
 Reference implementation: shipped (v0.4.x on GitHub Packages).

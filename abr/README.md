@@ -18,5 +18,5 @@ Six profiles are registered in the family definition (`breach.gdpr.art33`, `brea
 
 ## Status
 
-Spec: profile `breach.cra.art14` is specified (see above); the rest of the family, including the event types and the other profiles, is a placeholder — full spec pending.
+Spec: [v1](v1.md), plus the profile page [`breach.cra.art14`](profiles/breach.cra.art14.md).
 Reference implementation: shipped (v0.3.x on GitHub Packages).

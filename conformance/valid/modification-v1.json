@@ -1,0 +1,49 @@
+{
+  "description": "Valid ar.modification.v1 receipt, written from acr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000202",
+    "claim_type": "ar.modification.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": "sha256:394926ce221a5d691033d129f4ca5f444eebc03dd220fd1153884a653a0576b8",
+    "iat": "2026-12-01T09:00:00Z",
+    "iat_ms": 1796115600000,
+    "exp": null,
+    "prev": "01J5CONFORMANCE00000000002",
+    "body": {
+      "profile": "gdpr.art7",
+      "sub_commit": "sha256:394926ce221a5d691033d129f4ca5f444eebc03dd220fd1153884a653a0576b8",
+      "purposes": [
+        "sha256:966d83af1ad35ba6a1cabe16ae0c9f6d50a42e127429d55ac3795e79723e20f7"
+      ],
+      "lawful_basis": "6(1)(a)",
+      "policy_hash": "sha256:700831af89f4d084f5a2f923e11a77aded82bcfd412f3f3f334fbc24397fad7c",
+      "granted_at": "2026-12-01T09:00:00Z",
+      "field_root": "sha256:ba18d6b706acb7361601470f1cf90b2ffa17812693c07252123b791d7621888c",
+      "qts_attestation_hash": null
+    },
+    "policy_uri": "https://example.com/privacy-policy",
+    "policy_hash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "policy_version": "3",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-12-01T09:00:00Z"
+    },
+    "sig": "Si8F4ZA_nUqngaf4RtwxsLXMLyGQgqtsbZnTfzxpfT1uw96Man3bs20BogPO4WtJiIYyZcQ9M9UTKFMcdaoAAg"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.modification.v1"
+  }
+}

@@ -12,5 +12,5 @@ Records qualified trust service issuance and revocation. Two event types: `issua
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1](v1.md).
 Reference implementation: shipped (v0.1.x on GitHub Packages).

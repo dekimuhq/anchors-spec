@@ -1,0 +1,51 @@
+{
+  "description": "Valid ar.transfer.v1 receipt, written from atr/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.transfer.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "arrangement",
+      "arrangement_id_commit": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "recipient_commit": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "destination_country": "US",
+      "mechanism_version": "scc-2021-c-pp",
+      "contract_doc_hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "in_force_from": "2026-05-25T00:00:00Z",
+      "in_force_until": null,
+      "supplementary_measures_hash": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "qts_attestation_hash": null,
+      "field_root": "sha256:7bcc92c04324e1fd230d7e4b12dc3b35077e824e49be1d75bc919f457ed2ec7e"
+    },
+    "policy_uri": "https://example.com/policies/example-policy",
+    "policy_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "policy_version": "1.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000117",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "MJwAXUjN5pXQNYAWaARO6xK9AG-pkyXmZ9UDQ5dj1pkACviqAYa3b-IvY_fPTIV0L73cV9LEdp1ZEozrx5UiBQ"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.transfer.v1"
+  }
+}

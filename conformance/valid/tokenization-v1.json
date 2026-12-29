@@ -1,0 +1,58 @@
+{
+  "description": "Valid ar.tokenization.v1 receipt, written from atokr/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.tokenization.v1",
+    "iss": "did:web:example.com",
+    "subject": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "token.issued",
+      "token_id": "tok_example_0001",
+      "format_class": "iban",
+      "scope": {
+        "audience": "billing-service",
+        "purpose": "invoice_payment",
+        "valid_from": "2026-05-25T00:00:00Z",
+        "valid_until": "2027-05-25T00:00:00Z",
+        "single_use": false
+      },
+      "rotation_of": null,
+      "redemption_audit_ref": null,
+      "asr_ref": null,
+      "arr_ref": null,
+      "alr_ref": null,
+      "apur_ref": null,
+      "qts_attestation_hash": null,
+      "field_root": "sha256:34123e3a55fa3b6f43ced0c3cd61fcb0c241c56217cd0781037403ca12def9ba"
+    },
+    "policy_uri": "https://example.com/policies/example-policy",
+    "policy_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "policy_version": "1.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000116",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "MWZlc9U7luK-8zuCtZfiWmeJtMz2rSycSByPR9s7a5HeAUjC7o3UVj9FxJn5It48vUuT0zYPvy5uAXgb4E2ABg"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.tokenization.v1"
+  }
+}

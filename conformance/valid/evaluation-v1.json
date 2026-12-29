@@ -1,0 +1,63 @@
+{
+  "description": "Valid ar.evaluation.v1 receipt, written from aer/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.evaluation.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "conformity",
+      "profile": "aiact.art43.internal",
+      "system_id_commit": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "system_version": "1.0.0",
+      "model_id_commit": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "risk_class": "high",
+      "annex_iii_categories": [
+        "employment_management"
+      ],
+      "assessment_route": "internal_control",
+      "notified_body_id": null,
+      "harmonized_standards": [],
+      "tech_doc_hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "tech_doc_arr_receipt_hash": null,
+      "risk_management_system_hash": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "data_governance_hash": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+      "fundamental_rights_hash": null,
+      "training_atr_arrangement_hash": null,
+      "training_apur_binding_hash": null,
+      "valid_from": "2026-05-25T00:00:00Z",
+      "valid_until": null,
+      "qts_attestation_hash": null,
+      "field_root": "sha256:751a76c09bc30bf0b10b0740c322af5b391f48f9d47b8d6bc0532d7b4e20532a"
+    },
+    "policy_uri": null,
+    "policy_hash": null,
+    "policy_version": null,
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "observation",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000115",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "sbeQhx-ernwNKJPNOMsRey24Vs3Ea3CA9s1soM2fcWuA-EPpCFIeGgE_xo006l1ZO3lZ4gSg2GvJXai2VfWHAA"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.evaluation.v1"
+  }
+}
