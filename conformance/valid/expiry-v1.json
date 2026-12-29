@@ -1,0 +1,61 @@
+{
+  "description": "Valid ar.expiry.v1 receipt, written from arr/v1.md",
+  "receipt": {
+    "v": 2,
+    "id": "01J5C0NF0RMANCE00000000203",
+    "claim_type": "ar.expiry.v1",
+    "iss": "did:web:example.com",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "subject": "sha256:d30b9d8eeb350aea2188dc215d0189d2a0767589aa592450281cb7719cf0726c",
+    "iat": "2026-11-19T10:00:05Z",
+    "iat_ms": 1795082405000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "profile": "gdpr.art5e",
+      "target_kind": "subject",
+      "target_commit": "sha256:d30b9d8eeb350aea2188dc215d0189d2a0767589aa592450281cb7719cf0726c",
+      "salt_epoch": "2026-11",
+      "policy_hash": "sha256:d3e6f97ee2a1d0f8a81afe2dcb1a99344ae71e7f971e54b41e039721d55712ae",
+      "policy_uri": "https://controller.example/retention",
+      "policy_version": "1.0.0",
+      "trigger": "scheduled",
+      "trigger_receipt": null,
+      "event_at": "2026-11-19T10:00:00Z",
+      "granted_at": "2026-11-19T10:00:05Z",
+      "effective_until": null,
+      "state_snapshot": {
+        "retention_status": "expired",
+        "current_policy_hash": "sha256:d3e6f97ee2a1d0f8a81afe2dcb1a99344ae71e7f971e54b41e039721d55712ae",
+        "hold_active": false,
+        "hold_reason_commit": null,
+        "anonymized": false,
+        "archived": false
+      },
+      "field_root": "sha256:6cdd4b5f03127422ebb3b6fc1a5399ddb031c684d1b8f5fa783991b41c9f2c45",
+      "qts_attestation_hash": null
+    },
+    "policy_uri": "https://controller.example/retention",
+    "policy_hash": "sha256:d3e6f97ee2a1d0f8a81afe2dcb1a99344ae71e7f971e54b41e039721d55712ae",
+    "policy_version": "1.0.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-11-19T10:00:05Z"
+    },
+    "sig": "aP7LqI3BQj157oI-dYu0jZAL7ht5OohtgLphtMdMiCBscQReWDgraeEcTyKlx73omwCCfHW9ljdV1mAcgkD4Ag"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.expiry.v1"
+  }
+}

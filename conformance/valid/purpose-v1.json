@@ -1,0 +1,58 @@
+{
+  "description": "Valid ar.purpose.v1 receipt, written from apur/v1.md",
+  "receipt": {
+    "v": 2,
+    "claim_type": "ar.purpose.v1",
+    "iss": "did:web:example.com",
+    "subject": null,
+    "iat": "2026-05-25T00:00:00Z",
+    "iat_ms": 1779667200000,
+    "exp": null,
+    "prev": null,
+    "body": {
+      "event_type": "binding",
+      "activity_id_commit": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "purpose_commit": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "purpose_class": "gdpr:service_delivery",
+      "lawful_basis": "6(1)(b)",
+      "data_categories": [
+        "contact",
+        "billing"
+      ],
+      "data_subjects_class": "customers",
+      "policy_hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "minimisation_hash": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+      "bound_at": "2026-05-25T00:00:00Z",
+      "consent_receipt_hash": null,
+      "retention_receipt_hash": null,
+      "transfer_arrangement_hash": null,
+      "qts_attestation_hash": null,
+      "field_root": "sha256:8094ebb186535ec8ca5cfea3409a2096053bb9ac35f517c860479011e3fe6002"
+    },
+    "policy_uri": "https://example.com/policies/example-policy",
+    "policy_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "policy_version": "1.0",
+    "tsa": null,
+    "credentialStatus": null,
+    "countersig": null,
+    "kind": "decision",
+    "cause": null,
+    "predicate": null,
+    "id": "01J5C0NF0RMANCE00000000114",
+    "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+    "anchor": {
+      "log": "https://verify.dekimu.com/test/v1",
+      "leaf_index": 0,
+      "inclusion_proof": [],
+      "tree_head_root": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "tree_size": 1,
+      "log_time": "2026-05-25T00:00:00Z"
+    },
+    "sig": "PRxTpARuPaJNN8JiiE6EmnWBNYJpxSnjOCFCIQrEjYkjhgpvAodHNYdSsTe7mqCqv6-EugO0q7EcSqEknsXhBw"
+  },
+  "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
+  "expected_result": {
+    "signature": "valid",
+    "claim_type": "ar.purpose.v1"
+  }
+}

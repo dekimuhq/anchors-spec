@@ -21,5 +21,5 @@ Records consent given, withdrawn, or modified by a data subject. Designed for GD
 
 ## Status
 
-Spec: partial (threat model + privacy review shipped; full wire format spec pending).
+Spec: [v1.md](v1.md) — body and wire format (threat model and privacy review alongside).
 Reference implementation: shipped (v0.5.x on GitHub Packages).

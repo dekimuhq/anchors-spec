@@ -76,7 +76,10 @@ The signature covers the canonical form of the receipt after these changes:
 
 ## Cryptographic Primitives
 
-- **Canonicalization:** RFC 8785 (JSON Canonicalization Scheme). Single source implementation.
+- **Canonicalization:** RFC 8785 (JSON Canonicalization Scheme), with the differences below, which signers and verifiers MUST reproduce:
+  - every string value and object key is normalised to Unicode NFC. Keys are ordered before they are normalised, so issuers SHOULD send text that is already NFC;
+  - keys that are array indices (`"0"` to `"4294967294"`, no leading zeros) come first, in numeric order. All other keys follow in UTF-16 code-unit order;
+  - a `__proto__` key, two keys that are equal after NFC, `undefined` and non-finite numbers are rejected.
 - **Signature:** Ed25519 over `UTF-8(canonicalize(preSignatureObject))`, base64url-encoded (no padding).
 - **Anchoring:** Daily Merkle root (RFC 6962 leaf/node prefixing). Ed25519-signed root envelope.
 - **Hashing:** SHA-256 only (`node:crypto`). No third-party crypto dependencies.

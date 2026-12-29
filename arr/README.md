@@ -12,5 +12,5 @@ Records the full data-retention lifecycle: scheduled deletion, legal holds, anon
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1.md](v1.md) — body and wire format.
 Reference implementation: shipped (v0.5.x on GitHub Packages).

@@ -12,5 +12,5 @@ Records data-derivation lineage and disclosure chains. Four event types: `derive
 
 ## Status
 
-Spec: placeholder — full spec pending.
+Spec: [v1](v1.md).
 Reference implementation: shipped (v0.2.x on GitHub Packages).
