@@ -26,24 +26,21 @@
       "tree_size": 1,
       "log_time": "2026-05-25T00:00:00Z"
     },
-    "sig": "TOx2KzbLJqj2lDWjNWz5ENdL-7YcHv4MsYF8OwRZzxWhH0kVjgYTfunAzprgXuLD4AKlOVzNO8Tk0Ej2MOXgAA",
+    "sig": "qCq9Xob3Q6_P1sHANoyHkBNv3lwNcRlaBCjFqknDcwRljLi1Gae4fWQNwAIsns58ztQj38JKwxnLKMQQB5QACQ",
     "countersig": null,
     "body": {
-      "kind": "ar.erasure.v1",
       "profile": "gdpr.art17",
-      "iss": "did:web:example.com",
-      "iss_key": "ed25519:5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
       "target_kind": "subject",
-      "target_commit": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "salt_epoch": "2026-01-01",
       "policy_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
       "policy_uri": "https://example.com/retention-policy",
       "policy_version": "2.0.0",
       "trigger": "subject_request",
-      "trigger_receipt": null,
+      "trigger_receipt": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
       "event_at": "2026-05-25T00:00:00Z",
       "granted_at": "2026-05-25T00:00:00Z",
       "effective_until": null,
+      "target_commit": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "state_snapshot": {
         "retention_status": "erased",
         "current_policy_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
@@ -52,11 +49,8 @@
         "anonymized": false,
         "archived": false
       },
-      "prev": null,
-      "field_root": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
-      "anchor": null,
-      "sig": null,
-      "qts_attestation_hash": null
+      "qts_attestation_hash": null,
+      "field_root": "sha256:f29af35b3d1cb61fcdb54fa9a062e61656e60a5a4a6433d6111f39fd368f0b72"
     }
   },
   "issuer_public_key": "5zTqbCtiV95yNV5HKqBaTEh-a0Y8Ap7TBt8vAbVja1g",
