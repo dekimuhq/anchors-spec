@@ -81,8 +81,12 @@ key it claims?" — never "is this receipt currently valid and in scope?".
       `statusListIndex`. A set revocation bit → reject as `revoked` (KAT
       [`04-revoked-status.json`](./test-vectors/04-revoked-status.json)).
 - [ ] **Resolve `suspensionStatus` when present.** Same, for two-way suspension.
-- [ ] **Freshness bound.** Bound the age of a cached status list; a stale list is
-      a known residual (see [`threat-model.md`](./threat-model.md) §3.5).
+- [ ] **Signed lifetime.** Require a signed `validUntil` on the status list
+      credential, later than its `validFrom`. Reject a list whose `validUntil` is
+      missing or past (allow at most 300 s of clock skew), whether it was fetched
+      or cached. There is no opt-out; a publisher MUST re-sign before
+      `validUntil`, also when no bit changed (see
+      [`threat-model.md`](./threat-model.md) §3.5).
 - [ ] **Status is independent of signature.** A perfectly-signed receipt can be
       revoked; never let signature validity short-circuit the status check.
 
