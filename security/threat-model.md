@@ -140,10 +140,14 @@ Mitigation language is deliberately "intends / mitigates", never "prevents".
   itself is a separately-published, issuer-authenticated artefact
   (`family-consistency.md`, status-list rows). Verifiers resolve the list and
   read the bit at `statusListIndex`.
-- **Residual / out-of-scope.** The freshness and authenticity of the *fetched
-  list* depend on how it is published and cached; a stale or substituted list is
-  a live risk unless the verifier authenticates the list credential and bounds
-  its age. The envelope binds the pointer, not the list contents at read time.
+- **Lifetime.** The list credential carries a signed `validUntil`. Verifiers
+  reject a list without one or past it, and publishers MUST re-sign before then,
+  also when no bit changed. A saved copy from before a revocation is therefore
+  trusted only until its `validUntil`.
+- **Residual / out-of-scope.** The verifier must still authenticate the list
+  credential. Within its lifetime a stale copy is accepted. The envelope binds
+  the pointer, not the list contents at read time. If a publisher stops
+  re-signing, the status of its receipts becomes unknown.
 
 ### 3.6 Commit brute-force / re-identification
 
