@@ -53,7 +53,9 @@ key it claims?" — never "is this receipt currently valid and in scope?".
 
 ## 2. Canonicalization
 
-- [ ] **Byte-exact canonicalizer.** Keys sorted by UTF-16 code unit, no
+- [ ] **Byte-exact canonicalizer.** Keys that are array indices (`"0"` to
+      `"4294967294"`, no leading zeros) first, in numeric order; all other keys
+      sorted by UTF-16 code unit ([envelope](../envelope/README.md)). No
       whitespace, strings NFC-normalised, reject NaN/Infinity/undefined and
       circular references. Verify against KAT
       [`06-jcs-canonicalization.json`](./test-vectors/06-jcs-canonicalization.json)
